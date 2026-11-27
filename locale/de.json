@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Verkehrte Seitenleisten",
+    "description": "Vertauscht die Standardtastenkürzel der linken und rechten Seitenleiste, wenn beide noch die Standardbelegung nutzen. Die Änderung wird in den Tastenkürzeln gespeichert."
+  }
+}

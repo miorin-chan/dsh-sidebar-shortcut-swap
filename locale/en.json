@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Flipped sidebars",
+    "description": "Swaps the default left and right sidebar shortcuts when both still use their defaults. The swap is saved in Keyboard shortcuts.",
+    "detail": "docs/DETAIL.md"
+  }
+}

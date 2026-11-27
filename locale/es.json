@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Barras invertidas",
+    "description": "Intercambia los atajos predeterminados de las barras laterales izquierda y derecha cuando ambas conservan sus valores de fábrica. El cambio se guarda en los atajos de teclado."
+  }
+}

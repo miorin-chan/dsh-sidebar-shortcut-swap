@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Barras trocadas",
+    "description": "Troca os atalhos padrão das barras laterais esquerda e direita quando ambas ainda usam os padrões. A alteração é salva nos atalhos de teclado."
+  }
+}

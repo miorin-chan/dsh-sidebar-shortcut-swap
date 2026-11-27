@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "倒反天罡",
+    "description": "左右侧栏均使用默认快捷键时，自动交换二者的键位。交换结果保存在「键盘快捷键」中。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
