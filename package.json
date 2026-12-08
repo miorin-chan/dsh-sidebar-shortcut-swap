@@ -1,7 +1,6 @@
 {
   "name": "@miorin/dsh-sidebar-shortcut-swap",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Swaps the default left and right sidebar shortcuts when both still use their defaults.",
   "type": "module",
@@ -34,7 +33,7 @@
     "DESIGN.md"
   ],
   "engines": {
-    "dsh": ">=0.2.3-alpha.4"
+    "dsh": ">=0.2.3-alpha.4 <0.2.4-0"
   },
   "dsh": {
     "bundle": {
@@ -65,5 +64,17 @@
     "@types/node": "22.20.5",
     "esbuild": "0.28.2",
     "typescript": "5.7.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-sidebar-shortcut-swap.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-sidebar-shortcut-swap#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-sidebar-shortcut-swap/issues"
   }
 }
