@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-sidebar-shortcut-swap",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Swaps the default left and right sidebar shortcuts when both still use their defaults.",
   "type": "module",
