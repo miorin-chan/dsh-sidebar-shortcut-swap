@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-sidebar-shortcut-swap",
+  "items": [
+    {
+      "id": "detail",
+      "control": "detail",
+      "title": {
+        "de": "Verkehrte Seitenleisten",
+        "en": "Flipped sidebars",
+        "es": "Barras invertidas",
+        "fr": "Barres inversées",
+        "ja": "あべこべサイドバー",
+        "pt": "Barras trocadas",
+        "ru": "Шиворот-навыворот",
+        "zh": "倒反天罡"
+      }
+    }
+  ]
+}

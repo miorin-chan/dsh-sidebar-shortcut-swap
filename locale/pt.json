@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Barras trocadas",
-    "description": "Troca os atalhos padrão das barras laterais esquerda e direita quando ambas ainda usam os padrões. A alteração é salva nos atalhos de teclado."
+    "description": "Adiciona um botão sem estado nos detalhes do plugin e em Configurações gerais para trocar na hora os atalhos atuais das barras laterais esquerda e direita."
   }
 }

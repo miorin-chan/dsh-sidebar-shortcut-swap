@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Barres inversées",
-    "description": "Inverse les raccourcis par défaut des barres latérales gauche et droite lorsqu’elles utilisent encore leurs réglages d’origine. Le changement est enregistré dans les raccourcis clavier."
+    "description": "Ajoute un bouton sans état dans les détails du plugin et les paramètres généraux pour inverser à la demande les raccourcis actuels des barres latérales gauche et droite."
   }
 }

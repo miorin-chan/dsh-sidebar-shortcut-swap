@@ -7,8 +7,9 @@ Where the two conflict, this file wins.
 
 ## Scope
 
-This bundle swaps the default bindings of the left and right sidebar toggle shortcuts.
-The [maintenance guide](docs/README.md) records the preference ownership, rollback rules, and verification.
+This bundle provides a stateless button in its plugin detail page and in General Settings to swap the current left
+and right sidebar toggle shortcuts on demand, plus a read-only `atlas/settings.json` detail declaration.
+The [maintenance guide](docs/README.md) records the slot placement, swap/rollback rules, and verification.
 
 ## Project documentation
 
@@ -48,8 +49,9 @@ The [maintenance guide](docs/README.md) records the preference ownership, rollba
   The build generates `client.js` and `index.js` from the TypeScript entries.
   Git ignores the generated files.
   Include the runtime files in the npm package.
-- Keep Plugin Manager metadata in `locale/*.json`.
-  The plugin adds no runtime text or controls.
+- Keep Plugin Manager metadata in `locale/*.json` and runtime UI copy in `src/client/labels.ts`
+  across all eight locales.
+  Keep Profile optional and update `atlas/settings.json` if the public metadata changes.
 - Node.js 22.18 or newer runs the `.test.mts` files directly.
   The client test uses a fake `ctx` to check registration, resources, and cleanup.
 - `docs/scripts/reflow` is the standalone documentation formatter and requires Python 3.11 or newer.

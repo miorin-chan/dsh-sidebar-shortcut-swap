@@ -1,12 +1,7 @@
-Enabling this plugin swaps the default `sidebar.left.toggle`
-and `sidebar.right.toggle` shortcuts once both commands still use unmodified defaults without conflicts.
+Adds a stateless **Swap shortcuts** button below and in **Settings → General** (below **Keyboard shortcuts**).
 
-The swapped bindings are saved in **Keyboard shortcuts**.
-Disabling the plugin does not undo a completed swap.
-To restore the factory bindings:
-
-1. Disable **Flipped sidebars**.
-2. Clear the left sidebar shortcut in **Keyboard shortcuts**.
-3. Reset the right sidebar shortcut to default, then reset the left sidebar shortcut to default.
+Each click swaps whatever bindings `sidebar.left.toggle` and `sidebar.right.toggle` hold
+at that moment and saves them in native **Keyboard shortcuts**.
+Click again to swap back. Enabling or disabling this plugin never modifies shortcuts on its own.
 
 [View user guide](https://github.com/miorin-chan/dsh-sidebar-shortcut-swap/blob/main/README.md)
