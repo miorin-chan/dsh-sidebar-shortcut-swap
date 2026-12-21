@@ -5,6 +5,8 @@
     {
       "id": "detail",
       "control": "detail",
+      "group": "@miorin/dsh-atlas-profile#misc",
+      "keywords": {"zh":["交换","改键","恢复默认"]},
       "title": {
         "de": "Verkehrte Seitenleisten",
         "en": "Flipped sidebars",
