@@ -13,7 +13,6 @@ The plugin stores no state of its own; disabling it only hides the button and le
 
 When both commands are unset, already identical, conflicted, or unreadable, the button stays disabled and explains why.
 
-Requires DeepSeek Harness 0.3.0-alpha.1 or newer (`<0.3.1-0`).
 To install from a source checkout, run `pnpm install --frozen-lockfile`, then choose the directory
 in **Plugins → Add plugin**.
 
