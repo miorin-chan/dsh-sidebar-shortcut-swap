@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Barras invertidas",
-    "description": "Añade un botón sin estado en los detalles del plugin y en Configuración general para intercambiar al instante los atajos actuales de las barras laterales izquierda y derecha."
+    "description": "Intercambie los atajos de las barras laterales izquierda y derecha con un botón, aquí o en Configuración > General. Púlselo de nuevo para revertirlo."
   }
 }

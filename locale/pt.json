@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Barras trocadas",
-    "description": "Adiciona um botão sem estado nos detalhes do plugin e em Configurações gerais para trocar na hora os atalhos atuais das barras laterais esquerda e direita."
+    "description": "Troque os atalhos das barras laterais esquerda e direita com um botão, aqui ou em Configurações > Geral. Clique de novo para desfazer."
   }
 }

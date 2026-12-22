@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Verkehrte Seitenleisten",
-    "description": "Fügt in den Plugin-Details und den allgemeinen Einstellungen eine zustandslose Schaltfläche hinzu, um die aktuellen Tastenkürzel der linken und rechten Seitenleiste direkt zu tauschen."
+    "description": "Tauscht die Tastaturkürzel der linken und rechten Seitenleiste per Schaltfläche, hier oder unter „Einstellungen > Allgemein“. Ein weiterer Klick tauscht zurück."
   }
 }

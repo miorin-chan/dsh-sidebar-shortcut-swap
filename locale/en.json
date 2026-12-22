@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Flipped sidebars",
-    "description": "Adds a stateless button in plugin details and General Settings to swap the current left and right sidebar shortcuts on demand.",
+    "description": "Swap the shortcuts of the left and right sidebars with one button, here or in Settings > General. Click again to swap back.",
     "detail": "docs/DETAIL.md"
   }
 }
