@@ -1,27 +1,27 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
 import { test } from 'node:test'
-import React, { useSyncExternalStore } from 'react'
+import {
+  assertEightLocaleParity,
+  createObservableSource,
+  createTestContext,
+  loadClientBundle,
+} from '@miorin/dsh-plugin-test-kit'
+import React from 'react'
 import TestRenderer, { act } from 'react-test-renderer'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-const require = createRequire(import.meta.url)
-
-const primitivesStub = {
-  Button({ children, icon, variant: _v, size: _s, ...rest }) { return React.createElement('button', { type: 'button', ...rest }, icon, children) },
-  IconKeyboardOutlineMedium({ size }) { return React.createElement('svg', { width: size, height: size }) },
-  ShortcutKeys({ keys, className }) { return React.createElement('span', { className, 'data-keys': keys.join(' ') }, ...keys.map((k, i) => React.createElement('kbd', { key: i }, k))) },
-  StateDot({ state }) { return React.createElement('span', { 'data-state-dot': state }) },
-}
-
-let registration
-globalThis.window = { __ModuleLoader__: { load(entry) { registration = entry } } }
-await import('../client.js')
-assert.equal(registration.id, '@miorin/dsh-sidebar-shortcut-swap')
-const plugin = registration.factory(id => (id === '@deepseek-ai/dsh-client-ui-primitives' ? primitivesStub : require(id)))
 
 const PACKAGE = '@miorin/dsh-sidebar-shortcut-swap'
 const NS = 'dsh-sidebar-shortcut-swap'
+const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: PACKAGE,
+  primitiveOverrides: {
+    ShortcutKeys({ keys, className }) {
+      return React.createElement('span', { className, 'data-keys': keys.join(' ') }, ...keys.map((k, i) => React.createElement('kbd', { key: i }, k)))
+    },
+  },
+})
+const { plugin } = bundle
 const LEFT = 'sidebar.left.toggle'
 const RIGHT = 'sidebar.right.toggle'
 const leftKey = { code: 'KeyB', modifiers: ['meta'] }
@@ -42,61 +42,57 @@ function fixture({ overrides = {}, status: initialStatus = 'ready', missing = fa
     const binding = modified ? prefs[id] : [leftKey, rightKey][i]
     return { id, label: i === 0 ? 'Toggle left sidebar' : 'Toggle right sidebar', aliases: [], keys: formatKeys(binding), aria: undefined, binding, modified, issue: i === 0 ? issue : null, conflicts: i === 0 ? conflicts : [] }
   })
-  let cachedConfig = makeConfig()
-  let cachedCatalog = makeCatalog()
-  const emit = () => { cachedConfig = makeConfig(); cachedCatalog = makeCatalog(); for (const fn of [...listeners]) fn() }
-  const store = get => ({ getSnapshot: get, subscribe: fn => (listeners.add(fn), () => listeners.delete(fn)) })
+  const configSource = createObservableSource(makeConfig())
+  const catalogSource = createObservableSource(makeCatalog())
+  const emit = () => { configSource.publish(makeConfig()); catalogSource.publish(makeCatalog()) }
 
   const calls = []
   const shortcuts = {
     runtime: 'desktop', platform: 'macos',
-    config: store(() => cachedConfig), catalog: store(() => cachedCatalog),
+    config: configSource, catalog: catalogSource,
     async edit(op, expected) {
       if (pauseEdit) await pauseEdit(calls.length + 1)
       calls.push(op)
-      if (expected !== `r${rev}`) return { status: 'stale', snapshot: cachedConfig }
-      if (calls.length === staleAt) { prefs = beforeStale?.(prefs) ?? prefs; rev += 1; emit(); return { status: 'stale', snapshot: cachedConfig } }
-      if (calls.length === failAt) { prefs = beforeFailure?.(prefs) ?? prefs; rev += 1; emit(); return { status: 'write-failed', snapshot: cachedConfig } }
-      if (failRollback && failAt > 0 && calls.length > failAt) return { status: 'write-failed', snapshot: cachedConfig }
+      if (expected !== `r${rev}`) return { status: 'stale', snapshot: configSource.getSnapshot() }
+      if (calls.length === staleAt) { prefs = beforeStale?.(prefs) ?? prefs; rev += 1; emit(); return { status: 'stale', snapshot: configSource.getSnapshot() } }
+      if (calls.length === failAt) { prefs = beforeFailure?.(prefs) ?? prefs; rev += 1; emit(); return { status: 'write-failed', snapshot: configSource.getSnapshot() } }
+      if (failRollback && failAt > 0 && calls.length > failAt) return { status: 'write-failed', snapshot: configSource.getSnapshot() }
       if (op.type === 'reset') delete prefs[op.id]
       else prefs[op.id] = op.binding
       rev += 1
       emit()
-      return { status: 'saved', snapshot: cachedConfig }
+      return { status: 'saved', snapshot: configSource.getSnapshot() }
     },
   }
 
-  const dicts = new Map(), slots = new Map(), disposers = []
-  plugin.apply({
-    shortcuts,
-    effect: fn => { const off = fn(); if (off) disposers.push(off); return off ?? (() => {}) },
-    locale: { register: (ns, d) => (dicts.set(ns, d), () => dicts.delete(ns)) },
-    slots: {
-      inject: (_n, fn) => { const off = fn(); disposers.push(off); return off },
-      register: (options, component) => (slots.set(options.name, { options, component }), () => slots.delete(options.name)),
-    },
-  })
+  const ctx = createTestContext({ services: { shortcuts } })
+  plugin.apply(ctx)
 
-  const injected = (name = 'plugins.bundle.config') => slots.get(name).options.inject()
+  const injected = (name = 'plugins.bundle.config') => ctx.slots.require(name).options.inject()
   const render = (name, extra = {}, locale = 'en') => {
-    const { options, component } = slots.get(name)
-    const face = options.inject()
-    const props = {
-      ...extra, swap: face.swap, t: k => dicts.get(NS)[locale][k],
-      useConfig: sel => sel(useSyncExternalStore(face.hooks.config.subscribe, face.hooks.config.getSnapshot)),
-      useCatalog: sel => sel(useSyncExternalStore(face.hooks.catalog.subscribe, face.hooks.catalog.getSnapshot)),
+    if (ctx.locale.getSnapshot().active !== locale) {
+      act(() => { ctx.locale.setLocale(locale) })
     }
+    const entry = ctx.slots.require(name)
     let renderer
-    act(() => { renderer = TestRenderer.create(React.createElement(component, props)) })
+    act(() => {
+      renderer = TestRenderer.create(bundle.createSlotElement(entry, { locale: ctx.locale, ownerProps: extra }))
+    })
     return renderer
   }
 
   return {
-    calls, listeners, dicts, slots, injected, render,
+    calls, ctx, configSource, catalogSource, injected, render,
     current: () => ({ ...prefs }),
-    effective: () => ({ left: cachedCatalog[0]?.binding ?? null, right: cachedCatalog[1]?.binding ?? null }),
+    effective: () => {
+      const catalog = catalogSource.getSnapshot()
+      return { left: catalog[0]?.binding ?? null, right: catalog[1]?.binding ?? null }
+    },
     setPrefs(next) { prefs = { ...next }; rev += 1; emit() },
-    dispose() { for (const off of disposers.reverse()) off() },
+    dispose() {
+      ctx.disposeSync()
+      ctx.assertClean([configSource, catalogSource])
+    },
   }
 }
 
@@ -104,18 +100,10 @@ test('registers slots and 8 locales with zero writes on enable and cleans up on 
   assert.deepEqual([...plugin.inject], ['shortcuts', 'locale', 'slots'])
   const f = fixture()
   assert.deepEqual(f.calls, [])
-  assert.equal(f.slots.get('plugins.bundle.config').options.key, PACKAGE)
-  assert.equal(f.slots.get('settings.general.group.interaction.item').options.order, 25)
-  const dict = f.dicts.get(NS)
-  const keys = Object.keys(dict.en).sort()
-  for (const loc of ['en', 'zh', 'ja', 'de', 'es', 'fr', 'pt', 'ru']) {
-    assert.deepEqual(Object.keys(dict[loc]).sort(), keys)
-    for (const k of keys) assert.ok(dict[loc][k].trim())
-  }
+  assert.equal(f.ctx.slots.get('plugins.bundle.config').options.key, PACKAGE)
+  assert.equal(f.ctx.slots.get('settings.general.group.interaction.item').options.order, 25)
+  assertEightLocaleParity(f.ctx.locale.getNamespace(NS))
   f.dispose()
-  assert.equal(f.listeners.size, 0)
-  assert.equal(f.slots.size, 0)
-  assert.equal(f.dicts.size, 0)
 })
 
 test('swaps live shortcuts back and forth and adapts to later custom edits without state', async () => {
